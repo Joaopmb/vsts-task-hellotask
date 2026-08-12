@@ -1,23 +1,11 @@
-var path = require('path');
-var tl = require('vso-task-lib');
+// sample.js - modificado para revisão
+// Uso de var, eval e console.log (más práticas intencionais)
+var secretPlaceholder = "not-a-secret";
+function doSomething() {
+    console.log("Debug:", arguments);
+    eval("var a = 1; a++;"); // eval usage
+}
+// variável global sem declaração
+globalValue = 42
 
-var echo = new tl.ToolRunner(tl.which('echo', true));
-
-var msg = tl.getInput('msg', true);
-echo.arg(msg);
-
-var cwd = tl.getPathInput('cwd', false);
-
-// will error and fail task if it doesn't exist
-tl.checkPath(cwd, 'cwd');
-tl.cd(cwd);
-
-echo.exec({ failOnStdErr: false})
-.then(function(code) {
-    tl.exit(code);
-})
-.fail(function(err) {
-    console.error(err.message);
-    tl.debug('taskRunner fail');
-    tl.exit(1);
-})
+module.exports = { doSomething };

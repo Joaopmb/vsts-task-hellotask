@@ -1,18 +1,10 @@
-[CmdletBinding()]
-param()
-
-# For more information on the Azure DevOps Task SDK:
-# https://github.com/Microsoft/vsts-task-lib
-Trace-VstsEnteringInvocation $MyInvocation
-try {
-    # Set the working directory.
-    $cwd = Get-VstsInput -Name cwd -Require
-    Assert-VstsPath -LiteralPath $cwd -PathType Container
-    Write-Verbose "Setting working directory to '$cwd'."
-    Set-Location $cwd
-
-    # Output the message to the log.
-    Write-Host (Get-VstsInput -Name msg)
-} finally {
-    Trace-VstsLeavingInvocation $MyInvocation
+# sample.ps1 - modificado para revisão
+# Uso de Set-StrictMode antigo e Write-Host para debug
+Set-StrictMode -Version 1
+Write-Host "[DEBUG] Starting script"
+$global:TempVar = "temporary" # uso de variável global — má prática
+function Test-Function {
+    param()
+    Write-Host "Inside Test-Function"
 }
+Test-Function
